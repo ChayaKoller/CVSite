@@ -16,8 +16,8 @@ public class GitHubController : ControllerBase
     }
 
     [HttpGet("portfolio")]
-    public async Task<IActionResult> GetPortfolio()
-        => Ok(await _gitHubService.GetPortfolioAsync());
+    public async Task<ActionResult<List<RepositoryPortfolioDto>>> GetPortfolio()
+    => Ok(await _gitHubService.GetPortfolioAsync());
     [HttpGet("search")]
     public async Task<ActionResult<IReadOnlyList<RepositorySearchResultDto>>> Search(
     [FromQuery] string? repoName,
